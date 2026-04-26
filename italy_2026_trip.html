@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italy 2026 — Morris Family Trip</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EE;
+    --warm-white: #FDFCF9;
+    --ink: #1C1A17;
+    --ink-soft: #4A4640;
+    --ink-muted: #8A857D;
+    --gold: #B8975A;
+    --gold-light: #EDE5D0;
+    --gold-pale: #F7F1E5;
+    --venice: #2E6B8A;
+    --venice-light: #D8EAF2;
+    --florence: #8A4A2A;
+    --florence-light: #F2E0D4;
+    --rome: #6B2A2A;
+    --rome-light: #F2D4D4;
+    --london: #2A4A6B;
+    --london-light: #D4DFF2;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --border: rgba(28,26,23,0.10);
+    --border-soft: rgba(28,26,23,0.06);
+    --shadow: 0 2px 20px rgba(28,26,23,0.07);
+    --shadow-lg: 0 8px 40px rgba(28,26,23,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(184,151,90,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(46,107,138,0.10) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--warm-white);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(247,244,238,0.55);
+    letter-spacing: 0.04em;
+    margin-top: 0.5rem;
+  }
+  .header-route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .route-city {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid rgba(247,244,238,0.2);
+    border-radius: 20px;
+    color: rgba(247,244,238,0.8);
+  }
+  .route-arrow {
+    color: var(--gold);
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(28,26,23,0.06);
+  }
+  nav {
+    display: flex;
+    gap: 0;
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 1rem 1.25rem;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    user-select: none;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    touch-action: manipulation;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); border-bottom-color: var(--gold); }
+
+  /* ── MAIN ── */
+  main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── BOOKING REFS CARD ── */
+  .refs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .ref-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--gold);
+  }
+  .ref-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.3rem;
+  }
+  .ref-name { font-weight: 500; font-size: 14px; color: var(--ink); }
+  .ref-code {
+    font-family: 'DM Sans', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    background: var(--gold-pale);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+    display: inline-block;
+    font-weight: 500;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-heading {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .section-heading span {
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── CITY BLOCKS ── */
+  .city-block { margin-bottom: 2.5rem; }
+  .city-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .city-label.london { background: var(--london-light); color: var(--london); border-left: 3px solid var(--london); }
+  .city-label.venice { background: var(--venice-light); color: var(--venice); border-left: 3px solid var(--venice); }
+  .city-label.florence { background: var(--florence-light); color: var(--florence); border-left: 3px solid var(--florence); }
+  .city-label.rome { background: var(--rome-light); color: var(--rome); border-left: 3px solid var(--rome); }
+
+  /* ── HOTEL BAR ── */
+  .hotel-bar {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    align-items: flex-start;
+  }
+  .hotel-name { font-weight: 500; font-size: 13.5px; color: var(--ink); flex: 1 1 100%; }
+  .hotel-detail { font-size: 12px; color: var(--ink-soft); flex: 1 1 auto; }
+  .hotel-transport {
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex: 1 1 100%;
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  /* ── DAY ROW ── */
+  .day-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 0 0.75rem;
+    margin-bottom: 5px;
+  }
+  .day-label-cell {
+    text-align: right;
+    padding-top: 0.85rem;
+  }
+  .day-num { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--ink); line-height: 1; }
+  .day-dow { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+  .day-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+  }
+
+  /* ── EVENTS ── */
+  .event-list { display: flex; flex-direction: column; gap: 6px; }
+  .event { display: flex; align-items: flex-start; gap: 8px; }
+  .event-time { font-size: 10px; color: var(--ink-muted); min-width: 38px; flex-shrink: 0; padding-top: 3px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .event-body { flex: 1; }
+  .event-title { font-size: 13px; color: var(--ink); line-height: 1.4; }
+  .event-detail { font-size: 11px; color: var(--ink-muted); margin-top: 1px; line-height: 1.4; }
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 20px;
+    margin-left: 4px;
+    vertical-align: middle;
+    line-height: 1.6;
+  }
+  .ref-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-family: monospace;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    vertical-align: middle;
+    background: var(--gold-pale);
+    color: var(--gold);
+    border: 1px solid rgba(184,151,90,0.25);
+    font-weight: 500;
+  }
+
+  .dot-flight { background: #378ADD; }
+  .dot-train  { background: #BA7517; }
+  .dot-hotel  { background: #1D9E75; }
+  .dot-event  { background: #7F77DD; }
+  .dot-dine   { background: #E24B4A; }
+  .dot-tour   { background: #1D9E75; }
+  .dot-sport  { background: #D4537E; }
+  .dot-social { background: #3B6D11; }
+  .dot-free   { background: #888780; }
+
+  /* ── MAPS ── */
+  .maps-intro {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+  }
+  .map-selector {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .map-btn {
+    padding: 0.5rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--warm-white);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.02em;
+  }
+  .map-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .map-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .map-legend {
+    margin-top: 0.85rem;
+    padding: 0.75rem 1rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .legend-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+  .map-legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-soft); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header { padding: 2rem 1.25rem 2rem; }
+    .day-row { grid-template-columns: 48px 1fr; }
+    .refs-grid { grid-template-columns: 1fr; }
+    #map-container { height: 380px; }
+  }
+
+  /* No CSS transform animations - they block touch events on iOS Safari */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Arthur &amp; Nancy Morris · May 2026</div>
+  <h1>Our <em>Italy</em> Adventure</h1>
+  <p class="header-sub">30 April – 18 May 2026 &nbsp;·&nbsp; London · Venice · Florence · Rome</p>
+  <div class="header-route">
+    <span class="route-city">Philadelphia</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">London</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Venice</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Florence</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Rome</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">London</span>
+    <span class="route-arrow">→</span>
+    <span class="route-city">Philadelphia</span>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav>
+    <button class="tab active" data-tab="schedule">Schedule</button>
+    <button class="tab" data-tab="bookings">Booking Refs</button>
+    <button class="tab" data-tab="maps">Maps</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ══════════════ SCHEDULE ══════════════ -->
+<div id="schedule" class="section active">
+
+  <!-- LONDON OUTBOUND -->
+  <div class="city-block">
+    <div class="city-label london">🇬🇧 London — Outbound &nbsp;·&nbsp; 30 Apr – 4 May</div>
+    <div class="hotel-bar">
+      <div class="hotel-name">🏠 Mum's — 86 Kings Chase, East Molesey, Surrey</div>
+      <div class="hotel-transport">🚂 From LHR T5: South Western Railway to Esher or Hampton Court (~40 min), then taxi/walk to East Molesey</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">30</div><div class="day-dow">Thu Apr</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">22:05</span><span class="dot dot-flight"></span><div class="event-body"><div class="event-title">✈ PHL → LHR <span class="pill" style="background:#E6F1FB;color:#185FA5;">AA 736</span></div><div class="event-detail">Lands London 10:20am Fri (GMT) · Terminal 3</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">2</div><div class="day-dow">Sat May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">10:00</span><span class="dot dot-social"></span><div class="event-body"><div class="event-title">Meet Katie — Stockwell Park tube · property viewings</div><div class="event-detail">Rita Rd Vauxhall · Lime Grove Goldhawk · Hammersmith Grove · Lunch Hammersmith</div></div></div>
+        <div class="event"><span class="event-time">17:30</span><span class="dot dot-sport"></span><div class="event-body"><div class="event-title">Arsenal v Fulham ⚽</div><div class="event-detail">Find a pub to watch</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">3</div><div class="day-dow">Sun May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">12:10</span><span class="dot dot-social"></span><div class="event-body"><div class="event-title">Meet Katie — Esher Station</div></div></div>
+        <div class="event"><span class="event-time">13:00</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Wheatsheaf Pub, Esher</div><div class="event-detail">Lunch with Dave/Lena &amp; Jon/Jen</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">4</div><div class="day-dow">Mon May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">08:55</span><span class="dot dot-flight"></span><div class="event-body"><div class="event-title">✈ LHR T5 → VCE <span class="pill" style="background:#E6F1FB;color:#185FA5;">BA 0600</span><span class="ref-pill">XHIH4T</span></div><div class="event-detail">Club Europe · Lands Venice Marco Polo 12:05 · 2 checked bags (32kg) each</div></div></div>
+      </div></div>
+    </div>
+  </div><!-- /london outbound -->
+
+  <!-- VENICE -->
+  <div class="city-block">
+    <div class="city-label venice">🇮🇹 Venice &nbsp;·&nbsp; 4 – 7 May</div>
+    <div class="hotel-bar">
+      <div class="hotel-name">🏨 Corte del Doge di Rialto · Deluxe Room</div>
+      <div class="hotel-detail">1321 San Polo, San Polo, 30125 Venice · +39 347 407 0277</div>
+      <div class="hotel-detail">Check-in from 13:00 · Check-out by 10:00 &nbsp;·&nbsp; Booking <strong>6186330583</strong> · PIN 3603</div>
+      <div class="hotel-transport">🚢 <strong>Airport → Hotel:</strong> Alilaguna <strong>Orange Line</strong> from Marco Polo to Rialto (~55 min). Route: Madonna dell&#39;Orto → Guglie → San Stae → <strong>Rialto</strong>. Short walk to hotel. <strong style="color:var(--green);">✓ Tickets purchased</strong> — Order ECO171362 · Codes AG26149339 &amp; AG26149340 (€18 each, QR codes in email).<br>
+      🚶 <strong>Hotel → Station (7 May):</strong> Walk ~15 min northwest across Rialto Bridge along Strada Nova to Santa Lucia (Ferrovia). Or vaporetto Line 2 from Rialto — direct 10 min to Ferrovia stop.</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">4</div><div class="day-dow">Mon May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">~13:30</span><span class="dot dot-hotel"></span><div class="event-body"><div class="event-title">Arrive &amp; check in — free afternoon to walk the piazzas</div></div></div>
+        <div class="event"><span class="event-time">⚠</span><span class="dot" style="background:#D4537E;margin-top:5px;"></span><div class="event-body"><div class="event-title" style="color:#8A1A1A;">Venice Access Fee</div><div class="event-detail">The Municipality of Venice charges a day-tripper access fee on certain dates. Check if 4 May is a chargeable day and pre-register at <strong>cda.ve.it/en/</strong> before travel to avoid a fine.</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">5</div><div class="day-dow">Tue May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">Morn</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Free morning — energetic sightseeing</div></div></div>
+        <div class="event"><span class="event-time">18:30</span><span class="dot dot-dine"></span><div class="event-body"><div class="event-title">Dinner — Ristorante La Caravella <span class="pill" style="background:#FCEBEB;color:#A32D2D;">booked</span><span class="ref-pill">161873622</span></div><div class="event-detail">Calle Larga XXII Marzo 2399 · +39 041 520 8901 · 🚶 ~15 min walk via Accademia bridge</div></div></div>
+        <div class="event"><span class="event-time">20:15</span><span class="dot dot-event"></span><div class="event-body"><div class="event-title">Il Traviata — Palazzo Barbarigo Minotto <span class="pill" style="background:#EEEDFE;color:#534AB7;">ticketed</span></div><div class="event-detail">Show 20:30 · 🚶 ~3 min walk from La Caravella</div></div></div>
+        <div class="event"><span class="event-time">~22:00</span><span class="dot dot-sport"></span><div class="event-body"><div class="event-title">Arsenal v Atlético Madrid ⚽ 21:00</div><div class="event-detail">Find a bar after the opera</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">6</div><div class="day-dow">Wed May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">09:30</span><span class="dot dot-tour"></span><div class="event-body"><div class="event-title">Murano &amp; Burano Guided Boat Tour <span class="ref-pill">GYG48Y57MBB8</span></div><div class="event-detail">Meet at Riva degli Schiavoni 4182, by the man-on-horse statue at San Zaccaria vaporetto stop · Tour 10:00–15:00<br>🚢 From hotel: Vaporetto Line 1 to San Zaccaria (~15 min)</div></div></div>
+        <div class="event"><span class="event-time">Eve</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Free evening — walk out, find somewhere to eat</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">7</div><div class="day-dow">Thu May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">10:00</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Check out — head to Venezia Santa Lucia station</div><div class="event-detail">🚶 ~15 min walk or Line 2 vaporetto direct to Ferrovia (~10 min) · Allow 45 min</div></div></div>
+        <div class="event"><span class="event-time">12:26</span><span class="dot dot-train"></span><div class="event-body"><div class="event-title">🚆 Frecciarossa 8419 · Venice → Florence <span class="ref-pill">FZN385</span></div><div class="event-detail">Arthur: Coach 5 Seat 4A · Nancy: Coach 5 Seat 4B · Arrives 14:39</div></div></div>
+      </div></div>
+    </div>
+  </div><!-- /venice -->
+
+  <!-- FLORENCE -->
+  <div class="city-block">
+    <div class="city-label florence">🇮🇹 Florence &nbsp;·&nbsp; 7 – 11 May</div>
+    <div class="hotel-bar">
+      <div class="hotel-name">🏨 B&amp;B Kingsman · Deluxe King Room · Breakfast included</div>
+      <div class="hotel-detail">Via della Scala n.48, Santa Maria Novella, 50123 Florence · +39 327 390 7971</div>
+      <div class="hotel-detail">Check-in 13:00–19:00 · Check-out by 10:30 &nbsp;·&nbsp; Booking <strong>6505011809</strong> · PIN 1351 · €954</div>
+      <div class="hotel-transport">🚶 <strong>Station → Hotel:</strong> 5 min walk — exit station main entrance, turn right onto Via della Scala. Hotel is directly opposite.<br>
+      🚶 <strong>Hotel → Station (11 May):</strong> Same 5 min walk back to Firenze S.M. Novella.</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">7</div><div class="day-dow">Thu May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">14:39</span><span class="dot dot-hotel"></span><div class="event-body"><div class="event-title">Arrive — check in B&amp;B Kingsman · free afternoon &amp; evening</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">8</div><div class="day-dow">Fri May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">09:15</span><span class="dot dot-tour"></span><div class="event-body"><div class="event-title">Florence in a Day Walking Tour — Walks &amp; Devour <span class="ref-pill">8A41HG3E</span></div><div class="event-detail">Meet 09:30 at Piazza San Giovanni, column of San Zanobi by Baptistery · Green Walks sign · Tour 09:45, 5hrs incl. lunch<br>🚶 ~15 min walk from hotel via Via dei Fossi</div></div></div>
+        <div class="event"><span class="event-time">Eve</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Free evening — relax into Florence</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">9</div><div class="day-dow">Sat May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">08:45</span><span class="dot dot-dine"></span><div class="event-body"><div class="event-title">Florence Cooking Class — Towns of Italy <span class="ref-pill">1386670833</span> / <span class="ref-pill">V6EKPP0T</span></div><div class="event-detail">Via Panicale 43/r (near Central Market) · +39 055 281 103 · Class 09:00–14:00 incl. lunch<br>🚶 ~12 min walk north via Via del Melarancio</div></div></div>
+        <div class="event"><span class="event-time">14:00+</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Free afternoon &amp; evening — last Florence sightseeing</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">10</div><div class="day-dow">Sun May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">07:45</span><span class="dot dot-tour"></span><div class="event-body"><div class="event-title">Tuscany Day Tour — Chianti, Siena &amp; San Gimignano — Walks &amp; Devour <span class="ref-pill">KPV2HCNQ</span></div><div class="event-detail">Meet 08:15 at Carousel, Piazza della Repubblica (by ticket booth) · Green Walks sign · Departs 08:30, returns ~17:00<br>🚶 ~10 min walk east along Via degli Strozzi</div></div></div>
+        <div class="event"><span class="event-time">17:30</span><span class="dot dot-sport"></span><div class="event-body"><div class="event-title">Arsenal v West Ham ⚽ 17:30</div><div class="event-detail">Find local bar · light dinner &amp; drinks</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">11</div><div class="day-dow">Mon May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">10:00</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Check out → Firenze S.M. Novella station (~5 min walk)</div></div></div>
+        <div class="event"><span class="event-time">10:48</span><span class="dot dot-train"></span><div class="event-body"><div class="event-title">🚆 Frecciarossa 9409 · Florence → Rome Termini <span class="ref-pill">FZN385</span></div><div class="event-detail">Arthur: Coach 4 Seat 5C · Nancy: Coach 4 Seat 5D · Arrives 12:25</div></div></div>
+      </div></div>
+    </div>
+  </div><!-- /florence -->
+
+  <!-- ROME -->
+  <div class="city-block">
+    <div class="city-label rome">🇮🇹 Rome &nbsp;·&nbsp; 11 – 14 May</div>
+    <div class="hotel-bar">
+      <div class="hotel-name">🏨 Residenza Maritti Decò Style Guesthouse · Superior Double · Breakfast included</div>
+      <div class="hotel-detail">Via Tor de&#39; Conti 17, Rione Monti, 00184 Rome · +39 06 678 8233</div>
+      <div class="hotel-detail">Check-in from 14:00 · Check-out 08:00–10:00 &nbsp;·&nbsp; Booking <strong>5019116888</strong> · PIN 1739 · €535.20 + €24 city tax</div>
+      <div class="hotel-transport">🚶 <strong>Termini → Hotel:</strong> ~20 min walk south-west via Via Cavour, or 10 min taxi (~€10). Steps from Trajan's Market.<br>
+      🚖 <strong>Hotel → FCO (14 May):</strong> Pre-book taxi night before — ~24 min, ~€85–95. Leave hotel by 07:00–07:30. Terminal 3. <em>Ask hotel to arrange.</em><br>
+      🍳 <strong>Breakfast:</strong> Massenzio Restaurant, Largo Corrado Ricci 2/6 (180m from hotel) · 08:15–11:00</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">11</div><div class="day-dow">Mon May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">12:25</span><span class="dot dot-hotel"></span><div class="event-body"><div class="event-title">Arrive Roma Termini — walk or taxi to hotel · free afternoon</div></div></div>
+        <div class="event"><span class="event-time">17:45</span><span class="dot dot-dine"></span><div class="event-body"><div class="event-title">Rome Cooking Class — Crown Tours <span class="ref-pill">H4WNTW0K</span> / <span class="ref-pill">6RAKDPEK</span></div><div class="event-detail">Arrive 17:45 · Class 18:00 · Via della Polveriera 9 · +39 331 289 3219<br>Pizza, Supplì &amp; Gelato · Includes dinner · Complete waiver form before you go</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">12</div><div class="day-dow">Tue May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">All day</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Free day — Circus Maximus, Trevi Fountain, Piazza Navona, Pantheon &amp; more</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">13</div><div class="day-dow">Wed May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">~12:30</span><span class="dot dot-social"></span><div class="event-body"><div class="event-title">Italian Open Tennis — Foro Italico <span class="pill" style="background:#EAF3DE;color:#3B6D11;">ticketed</span></div><div class="event-detail">Viale dei Gladiatori 31 · 🚖 Taxi ~20 min (~€18) or Tram 2 from Risorgimento · ~13:00–18:00</div></div></div>
+        <div class="event"><span class="event-time">~18:00</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Find a bar — evening drinks</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">14</div><div class="day-dow">Thu May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">07:00</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Check out — pre-booked taxi to FCO Terminal 3 (~24 min)</div><div class="event-detail">Must be at airport by 08:30 for international check-in · Ask hotel to book taxi night before</div></div></div>
+        <div class="event"><span class="event-time">11:10</span><span class="dot dot-flight"></span><div class="event-body"><div class="event-title">✈ FCO T3 → LHR T5 <span class="pill" style="background:#E6F1FB;color:#185FA5;">BA 0547</span><span class="ref-pill">XHIH4T</span></div><div class="event-detail">Club Europe · Lands London 13:00 · Breakfast included</div></div></div>
+      </div></div>
+    </div>
+  </div><!-- /rome -->
+
+  <!-- LONDON RETURN -->
+  <div class="city-block">
+    <div class="city-label london">🇬🇧 London — Return &nbsp;·&nbsp; 14 – 18 May</div>
+    <div class="hotel-bar">
+      <div class="hotel-name">🏠 Mum's — 86 Kings Chase, East Molesey, Surrey</div>
+      <div class="hotel-transport">🚂 From LHR T5: South Western Railway to Esher or Hampton Court, then taxi/walk to East Molesey</div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">14</div><div class="day-dow">Thu May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">13:00</span><span class="dot dot-free"></span><div class="event-body"><div class="event-title">Arrive LHR — relax, washing, catch up with Mum</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">15</div><div class="day-dow">Fri May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">TBC</span><span class="dot dot-social"></span><div class="event-body"><div class="event-title">House viewings with Katie</div></div></div>
+        <div class="event"><span class="event-time">19:15</span><span class="dot dot-social"></span><div class="event-body"><div class="event-title">Meet Dave &amp; Donna — The Albany, Thames Ditton</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">16</div><div class="day-dow">Sat May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">TBC</span><span class="dot dot-social"></span><div class="event-body"><div class="event-title">London — viewings &amp; see Katie · food shop for Mum's BBQ</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">17</div><div class="day-dow">Sun May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">15:00</span><span class="dot dot-sport"></span><div class="event-body"><div class="event-title">Arsenal v Burnley ⚽ 15:00</div></div></div>
+        <div class="event"><span class="event-time">15:30</span><span class="dot dot-social"></span><div class="event-body"><div class="event-title">Mum's BBQ!</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="day-row">
+      <div class="day-label-cell"><div class="day-num">18</div><div class="day-dow">Mon May</div></div>
+      <div class="day-card"><div class="event-list">
+        <div class="event"><span class="event-time">09:30</span><span class="dot dot-flight"></span><div class="event-body"><div class="event-title">Arrive LHR T3 by 09:30 (Arthur)</div><div class="event-detail">🚗 Leave East Molesey ~08:00</div></div></div>
+        <div class="event"><span class="event-time">12:30</span><span class="dot dot-flight"></span><div class="event-body"><div class="event-title">✈ LHR → PHL <span class="pill" style="background:#E6F1FB;color:#185FA5;">AA 737</span></div></div></div>
+      </div></div>
+    </div>
+  </div><!-- /london return -->
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><span class="dot dot-flight" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Flight</div>
+    <div class="legend-item"><span class="dot dot-train" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Train</div>
+    <div class="legend-item"><span class="dot dot-event" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Ticketed event</div>
+    <div class="legend-item"><span class="dot dot-dine" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Restaurant / cooking class</div>
+    <div class="legend-item"><span class="dot dot-tour" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Guided tour</div>
+    <div class="legend-item"><span class="dot dot-sport" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Football / sport</div>
+    <div class="legend-item"><span class="dot dot-social" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Friends / social</div>
+    <div class="legend-item"><span class="dot dot-free" style="display:inline-block;width:8px;height:8px;border-radius:50%;"></span> Free time</div>
+    <div class="legend-item"><span class="ref-pill" style="margin-left:0;">REF</span> Booking reference</div>
+  </div>
+
+</div><!-- /schedule -->
+
+
+<!-- ══════════════ BOOKINGS ══════════════ -->
+<div id="bookings" class="section">
+  <div class="section-heading">
+    <h2>Booking References</h2>
+    <span>All confirmation numbers in one place</span>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="city-label london" style="margin-bottom:0.75rem;">✈ Flights</div>
+    <div class="refs-grid">
+      <div class="ref-card"><div class="ref-label">PHL → LHR · 30 Apr</div><div class="ref-name">AA 736 · American Airlines</div><div class="ref-code">Check AA booking</div></div>
+      <div class="ref-card"><div class="ref-label">LHR T5 → VCE · 4 May 08:55</div><div class="ref-name">BA 0600 · British Airways (Club Europe)</div><div class="ref-code">XHIH4T</div></div>
+      <div class="ref-card"><div class="ref-label">FCO T3 → LHR T5 · 14 May 11:10</div><div class="ref-name">BA 0547 · British Airways (Club Europe)</div><div class="ref-code">XHIH4T</div></div>
+      <div class="ref-card"><div class="ref-label">LHR → PHL · 18 May 12:30</div><div class="ref-name">AA 737 · American Airlines (Arthur)</div><div class="ref-code">Check AA booking</div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="city-label" style="background:#F0E8DC;color:#6B4A1A;border-left:3px solid #BA7517;margin-bottom:0.75rem;">🚆 Trains (Trenitalia)</div>
+    <div class="refs-grid">
+      <div class="ref-card" style="border-left-color:#BA7517;"><div class="ref-label">Venice S.Lucia → Florence SMN · 7 May 12:26</div><div class="ref-name">Frecciarossa 8419 · Arthur: Coach 5, Seat 4A · Nancy: Coach 5, Seat 4B</div><div class="ref-code">FZN385</div></div>
+      <div class="ref-card" style="border-left-color:#BA7517;"><div class="ref-label">Florence SMN → Roma Termini · 11 May 10:48</div><div class="ref-name">Frecciarossa 9409 · Arthur: Coach 4, Seat 5C · Nancy: Coach 4, Seat 5D</div><div class="ref-code">FZN385</div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="city-label venice" style="margin-bottom:0.75rem;">🇮🇹 Venice</div>
+    <div class="refs-grid">
+      <div class="ref-card" style="border-left-color:var(--venice);"><div class="ref-label">Hotel · 4–7 May · 3 nights</div><div class="ref-name">Corte del Doge di Rialto</div><div class="ref-code">6186330583</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">PIN: 3603 · Paid: €820.27</div></div>
+      <div class="ref-card" style="border-left-color:var(--venice);"><div class="ref-label">Airport → Rialto Water Bus · 4 May ✓ Purchased</div><div class="ref-name">Alilaguna Orange Line · 2 tickets · €18 each</div><div class="ref-code">ECO171362</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Arthur: AG26149339 · Nancy: AG26149340<br>QR codes in confirmation email from alilaguna.it<br>⚠ Check Venice Access Fee at cda.ve.it/en/</div></div>
+      <div class="ref-card" style="border-left-color:var(--venice);"><div class="ref-label">Murano & Burano Tour · 6 May</div><div class="ref-name">Guided Boat Tour — GetYourGuide (City Wonders)</div><div class="ref-code">GYG48Y57MBB8</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">PIN: WwXHZTcm · City Wonders: +39 068 336 0561</div></div>
+      <div class="ref-card" style="border-left-color:var(--venice);"><div class="ref-label">Dinner · 5 May 18:30</div><div class="ref-name">Ristorante La Caravella</div><div class="ref-code">161873622</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">+39 041 520 8901 · info@restaurantlacaravella.com</div></div>
+      <div class="ref-card" style="border-left-color:var(--venice);"><div class="ref-label">Opera · 5 May 20:30</div><div class="ref-name">Il Traviata — Palazzo Barbarigo Minotto</div><div class="ref-code">Check MUSICINVENICE.com</div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="city-label florence" style="margin-bottom:0.75rem;">🇮🇹 Florence</div>
+    <div class="refs-grid">
+      <div class="ref-card" style="border-left-color:var(--florence);"><div class="ref-label">Hotel · 7–11 May · 4 nights</div><div class="ref-name">B&B Kingsman · Deluxe King · Breakfast incl.</div><div class="ref-code">6505011809</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">PIN: 1351 · €954 · +39 327 390 7971</div></div>
+      <div class="ref-card" style="border-left-color:var(--florence);"><div class="ref-label">Walking Tour · 8 May 09:45</div><div class="ref-name">Florence in a Day — Walks & Devour</div><div class="ref-code">8A41HG3E</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Meet 09:30 · Piazza San Giovanni by Baptistery</div></div>
+      <div class="ref-card" style="border-left-color:var(--florence);"><div class="ref-label">Cooking Class · 9 May 09:00</div><div class="ref-name">Towns of Italy — Viator / Lasagna &amp; Tiramisù</div><div class="ref-code">1386670833</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Operator ref: V6EKPP0T · +39 055 281 103</div></div>
+      <div class="ref-card" style="border-left-color:var(--florence);"><div class="ref-label">Day Tour · 10 May 08:30</div><div class="ref-name">Tuscany — Chianti, Siena &amp; San Gimignano — Walks &amp; Devour</div><div class="ref-code">KPV2HCNQ</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Meet 08:15 · Carousel, Piazza della Repubblica</div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="city-label rome" style="margin-bottom:0.75rem;">🇮🇹 Rome</div>
+    <div class="refs-grid">
+      <div class="ref-card" style="border-left-color:var(--rome);"><div class="ref-label">Hotel · 11–14 May · 3 nights</div><div class="ref-name">Residenza Maritti · Superior Double · Breakfast incl.</div><div class="ref-code">5019116888</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">PIN: 1739 · €535.20 + €24 city tax · +39 06 678 8233</div></div>
+      <div class="ref-card" style="border-left-color:var(--rome);"><div class="ref-label">Cooking Class · 11 May 18:00</div><div class="ref-name">Crown Tours — Pizza, Supplì &amp; Gelato</div><div class="ref-code">H4WNTW0K</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Crown Tours ref: 6RAKDPEK · +39 331 289 3219</div></div>
+      <div class="ref-card" style="border-left-color:var(--rome);"><div class="ref-label">Tennis · 13 May from 13:00</div><div class="ref-name">Italian Open — Foro Italico Sports Complex</div><div class="ref-code">Check Italian Open tickets</div></div>
+    </div>
+  </div>
+</div><!-- /bookings -->
+
+
+<!-- ══════════════ MAPS ══════════════ -->
+<div id="maps" class="section">
+  <div class="section-heading">
+    <h2>Maps</h2>
+    <span>Click any pin for details · Scroll to zoom · Drag to explore</span>
+  </div>
+  <p class="maps-intro">Four fully interactive maps with every hotel, transport hub, booked experience and attraction pinned and labelled. Click any marker for details. Use the map selector below to switch between views.</p>
+
+  <!-- MAP SELECTOR -->
+  <div class="map-selector">
+    <button class="map-btn active" data-map="overview">🗺 Overview</button>
+    <button class="map-btn" data-map="venice">🛶 Venice</button>
+    <button class="map-btn" data-map="florence">🌿 Florence</button>
+    <button class="map-btn" data-map="rome">🏛 Rome</button>
+  </div>
+
+  <!-- MAP CONTAINER -->
+  <div id="map-container" style="width:100%;height:520px;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-lg);"></div>
+
+  <!-- PIN LEGEND -->
+  <div class="map-legend" id="map-legend">
+    <div class="legend-title">Map key</div>
+    <div class="legend-items" id="legend-items"></div>
+  </div>
+
+  <p style="font-size:12px;color:var(--ink-muted);margin-top:1rem;line-height:1.7;">
+    💡 <strong>Tip:</strong> Click any pin on the map for full details. On mobile, pinch to zoom. Download the Google Maps app and save each city offline before you travel.
+  </p>
+</div><!-- /maps -->
+
+<!-- GOOGLE MAPS JAVASCRIPT API -->
+<script>
+var _colors = {
+  hotel:   { bg:"#1C4E6B", label:"Hotel" },
+  station: { bg:"#8A5A00", label:"Train Station" },
+  flight:  { bg:"#2A4A6B", label:"Airport" },
+  tour:    { bg:"#1A6B4A", label:"Guided Tour" },
+  dining:  { bg:"#8A1A1A", label:"Restaurant / Cooking" },
+  opera:   { bg:"#4A2A8A", label:"Opera / Event" },
+  sport:   { bg:"#3A6B1A", label:"Sport" },
+  sight:   { bg:"#6B4A1A", label:"Attraction" },
+  island:  { bg:"#1A5A6B", label:"Island" }
+};
+
+var _mapDefs = {
+  overview: {
+    center: {lat:46.5, lng:8.0}, zoom:5,
+    markers: [
+      {lat:51.468, lng:-0.455, type:"flight",  title:"London Heathrow (LHR)",           info:"BA 0600 departs 4 May 08:55 T5 to Venice<br>BA 0547 arrives 14 May 13:00 T5 from Rome<br>AA 737 departs 18 May 12:30 to Philadelphia"},
+      {lat:45.505, lng:12.347, type:"flight",  title:"Venice Marco Polo Airport (VCE)", info:"Arrive 4 May 12:05 on BA 0600<br>Alilaguna Orange Line to Rialto (~55 min) &bull; <b>Tickets purchased</b><br>Order ECO171362 &bull; Arthur: AG26149339 &bull; Nancy: AG26149340<br>QR codes in alilaguna.it confirmation email"},
+      {lat:45.441, lng:12.321, type:"station", title:"Venezia Santa Lucia Station",     info:"Depart 7 May 12:26 Frecciarossa 8419 to Florence<br>Ref: <b>FZN385</b><br>Arthur: Coach 5 Seat 4A &bull; Nancy: Coach 5 Seat 4B"},
+      {lat:43.777, lng:11.248, type:"station", title:"Firenze S.M. Novella Station",    info:"Arrive 7 May 14:39<br>Depart 11 May 10:48 Frecciarossa 9409 to Rome<br>Ref: <b>FZN385</b>"},
+      {lat:41.901, lng:12.502, type:"station", title:"Roma Termini",                    info:"Arrive 11 May 12:25<br>~20 min walk or 10 min taxi to hotel via Via Cavour"},
+      {lat:41.804, lng:12.252, type:"flight",  title:"Rome Fiumicino Airport (FCO)",    info:"Depart 14 May 11:10 BA 0547 to London T5<br>Leave hotel by 07:00 &bull; Pre-book taxi (~&euro;85-95)"},
+      {lat:51.402, lng:-0.363, type:"hotel",   title:"Mum&#39;s House - East Molesey", info:"86 Kings Chase, East Molesey, Surrey<br>Outbound: 1-4 May &bull; Return: 14-18 May"},
+      {lat:45.438, lng:12.332, type:"hotel",   title:"Corte del Doge di Rialto",        info:"Venice hotel &bull; 4-7 May<br>Booking: <b>6186330583</b> &bull; PIN: 3603"},
+      {lat:43.776, lng:11.245, type:"hotel",   title:"B&amp;B Kingsman",               info:"Florence hotel &bull; 7-11 May<br>Booking: <b>6505011809</b> &bull; PIN: 1351"},
+      {lat:41.894, lng:12.487, type:"hotel",   title:"Residenza Maritti",               info:"Rome hotel &bull; 11-14 May<br>Booking: <b>5019116888</b> &bull; PIN: 1739"}
+    ]
+  },
+  venice: {
+    center: {lat:45.438, lng:12.340}, zoom:13,
+    markers: [
+      {lat:45.438, lng:12.332, type:"hotel",   title:"Hotel: Corte del Doge di Rialto",        info:"Your hotel &bull; 4-7 May<br>1321 San Polo &bull; +39 347 407 0277<br>Booking: <b>6186330583</b> &bull; PIN: 3603<br>Check-in from 13:00 &bull; Check-out by 10:00"},
+      {lat:45.441, lng:12.321, type:"station", title:"Train: Venezia Santa Lucia Station",      info:"Depart 7 May 12:26 to Florence<br>Frecciarossa 8419 &bull; Ref: <b>FZN385</b><br>Walk ~15 min over Rialto Bridge or vaporetto Line 2 (10 min)"},
+      {lat:45.438, lng:12.336, type:"sight",   title:"Rialto Bridge and Vaporetto Stop",        info:"Alilaguna Orange Line arrival from airport (~55 min)<br>Tickets pre-purchased &bull; Order ECO171362<br>Route: Madonna dell&#39;Orto, Guglie, San Stae, Rialto<br>Also: vaporetto Line 2 to Santa Lucia station"},
+      {lat:45.433, lng:12.334, type:"dining",  title:"Dinner: Ristorante La Caravella",         info:"Tue 5 May &bull; 18:30<br>Booking ref: <b>161873622</b><br>Calle Larga XXII Marzo 2399<br>+39 041 520 8901<br>Walk ~15 min from hotel via Accademia bridge"},
+      {lat:45.432, lng:12.332, type:"opera",   title:"Opera: Palazzo Barbarigo Minotto",        info:"Il Traviata &bull; Tue 5 May<br>Arrive 20:15 &bull; Show starts 20:30<br>Walk ~3 min from La Caravella"},
+      {lat:45.434, lng:12.344, type:"tour",    title:"Tour: Murano and Burano Meeting Point",   info:"Wed 6 May &bull; Arrive 09:30 &bull; Departs 10:00<br>Meet by man-on-horse statue at San Zaccaria vaporetto stop<br>Booking: <b>GYG48Y57MBB8</b> &bull; PIN: WwXHZTcm<br>Vaporetto Line 1 from hotel (~15 min)<br>Returns ~15:00 same location"},
+      {lat:45.459, lng:12.352, type:"island",  title:"Island: Murano",                          info:"First stop on the 6 May guided boat tour<br>World-famous for glassblowing tradition"},
+      {lat:45.485, lng:12.417, type:"island",  title:"Island: Burano",                          info:"Second stop on the 6 May guided boat tour<br>Famous for colourful houses and lacemaking"},
+      {lat:45.434, lng:12.338, type:"sight",   title:"Piazza San Marco",                        info:"St Mark&#39;s Basilica &bull; Doge&#39;s Palace &bull; Campanile<br>The heart of Venice"},
+      {lat:45.505, lng:12.347, type:"flight",  title:"Airport: Marco Polo (VCE)",               info:"Arrive 4 May 12:05 on BA 0600<br>Take Alilaguna Orange Line to Rialto (~55 min, ~&euro;15)"}
+    ]
+  },
+  florence: {
+    center: {lat:43.773, lng:11.254}, zoom:14,
+    markers: [
+      {lat:43.776, lng:11.245, type:"hotel",   title:"Hotel: B&amp;B Kingsman",                   info:"Your hotel &bull; 7-11 May<br>Via della Scala n.48, Santa Maria Novella<br>+39 327 390 7971<br>Booking: <b>6505011809</b> &bull; PIN: 1351<br>Breakfast included &bull; Check-in 13:00-19:00"},
+      {lat:43.777, lng:11.248, type:"station", title:"Station: Firenze S.M. Novella",             info:"Arrive 7 May 14:39 from Venice<br>Depart 11 May 10:48 to Rome (Frecciarossa 9409)<br>Ref: <b>FZN385</b> &bull; Arthur: Coach 4 Seat 5C &bull; Nancy: 5D<br>5 min walk - turn right out of main entrance"},
+      {lat:43.773, lng:11.255, type:"tour",    title:"Tour Start: Florence in a Day",             info:"Fri 8 May &bull; Meet 09:30 &bull; Tour starts 09:45<br>Column of San Zanobi, by the Baptistery<br>Look for guide with <b>green Walks sign</b><br>Booking: <b>8A41HG3E</b> &bull; 5 hours incl. lunch<br>Walk ~15 min from hotel via Via dei Fossi"},
+      {lat:43.773, lng:11.256, type:"sight",   title:"Duomo - Santa Maria del Fiore",            info:"Florence&#39;s iconic cathedral with Brunelleschi&#39;s dome<br>Tour meeting point is at the Baptistery next door<br>Free cathedral entry &bull; Book dome climb in advance"},
+      {lat:43.778, lng:11.254, type:"dining",  title:"Cooking: Towns of Italy Cooking School",   info:"Sat 9 May &bull; Arrive 08:45 &bull; Class 09:00-14:00<br>Via Panicale 43/r (near Central Market)<br>Booking: <b>1386670833</b> &bull; Operator: V6EKPP0T<br>+39 055 281 103<br>Walk ~12 min north from hotel"},
+      {lat:43.771, lng:11.254, type:"tour",    title:"Tour Start: Tuscany Day Tour",             info:"Sun 10 May &bull; Meet 08:15 &bull; Departs 08:30<br>Carousel in Piazza della Repubblica<br>Look for guide with <b>green Walks sign</b><br>Booking: <b>KPV2HCNQ</b> &bull; Chianti, Siena and San Gimignano<br>Returns ~17:00 &bull; Walk ~10 min east from hotel"},
+      {lat:43.768, lng:11.253, type:"sight",   title:"Ponte Vecchio",                            info:"Medieval bridge over the Arno lined with jewellery shops<br>Iconic Florence landmark"},
+      {lat:43.768, lng:11.255, type:"sight",   title:"Uffizi Gallery",                           info:"One of the world&#39;s greatest Renaissance art museums<br>Botticelli, da Vinci, Michelangelo - book tickets in advance"},
+      {lat:43.763, lng:11.265, type:"sight",   title:"Piazzale Michelangelo",                    info:"Best panoramic view of Florence from the hillside<br>Especially spectacular at sunset"},
+      {lat:43.763, lng:11.248, type:"sight",   title:"Boboli Gardens",                           info:"Formal Renaissance gardens behind Pitti Palace<br>Great escape from the city bustle - allow 1-2 hours"}
+    ]
+  },
+  rome: {
+    center: {lat:41.897, lng:12.480}, zoom:13,
+    markers: [
+      {lat:41.894, lng:12.487, type:"hotel",   title:"Hotel: Residenza Maritti",             info:"Your hotel &bull; 11-14 May<br>Via Tor de&#39; Conti 17, Rione Monti<br>+39 06 678 8233<br>Booking: <b>5019116888</b> &bull; PIN: 1739<br>Breakfast at Massenzio Restaurant 180m away (08:15-11:00)<br>Check-out by 10:00"},
+      {lat:41.901, lng:12.502, type:"station", title:"Station: Roma Termini",                info:"Arrive 11 May 12:25 on Frecciarossa 9409<br>Walk ~20 min or 10 min taxi to hotel via Via Cavour"},
+      {lat:41.893, lng:12.493, type:"dining",  title:"Cooking: Crown Tours Rome",            info:"Mon 11 May &bull; Arrive 17:45 &bull; Class 18:00<br>Via della Polveriera 9, 00184 Rome<br>Booking: <b>H4WNTW0K</b> &bull; Crown Tours ref: 6RAKDPEK<br>+39 331 289 3219<br>Pizza, Suppli and Gelato - dinner included<br>Complete waiver form before you go"},
+      {lat:41.929, lng:12.457, type:"sport",   title:"Tennis: Italian Open - Foro Italico",  info:"Wed 13 May &bull; Arrive ~12:30 &bull; Matches 13:00-18:00<br>Viale dei Gladiatori 31<br>Taxi ~20 min from hotel (~&euro;18)<br>Or Tram 2 from Risorgimento stop"},
+      {lat:41.886, lng:12.486, type:"sight",   title:"Circus Maximus",                       info:"Ancient chariot racing venue - free to visit<br>Free day Tue 12 May &bull; Held up to 250,000 spectators"},
+      {lat:41.901, lng:12.483, type:"sight",   title:"Trevi Fountain",                       info:"Rome&#39;s most iconic fountain - must-see Tue 12 May<br>Now ticketed (&euro;2) for lower viewing area<br>Visit early morning or late evening to avoid crowds"},
+      {lat:41.890, lng:12.492, type:"sight",   title:"Colosseum",                            info:"Already visited - worth walking past again<br>Just 5 min walk from your hotel"},
+      {lat:41.892, lng:12.486, type:"sight",   title:"Roman Forum",                          info:"Already visited - the civic heart of ancient Rome<br>Adjacent to the Colosseum"},
+      {lat:41.896, lng:12.486, type:"sight",   title:"Trajan&#39;s Market",                  info:"Right outside your hotel door!<br>The world&#39;s first shopping mall - now a superb museum"},
+      {lat:41.899, lng:12.473, type:"sight",   title:"Piazza Navona",                        info:"Beautiful Baroque square - great for an evening stroll<br>Three spectacular fountains including Bernini&#39;s Fontana dei Quattro Fiumi"},
+      {lat:41.906, lng:12.483, type:"sight",   title:"Spanish Steps",                        info:"Already visited - 135 steps to Trinita dei Monti<br>Stunning at sunset"},
+      {lat:41.804, lng:12.252, type:"flight",  title:"Airport: Fiumicino (FCO)",             info:"Depart 14 May 11:10 BA 0547 to London T5<br>Terminal 3 &bull; Ref: <b>XHIH4T</b><br>Pre-book taxi night before (~24 min, ~&euro;85-95)<br>Leave hotel by 07:00-07:30 &bull; At airport by 08:30"}
+    ]
+  }
+};
+
+var _gMap = null;
+var _gMarkers = [];
+var _gInfoWin = null;
+
+function _initMap() {
+  var el = document.getElementById("map-container");
+  if (!el) return;
+  _gMap = new google.maps.Map(el, {
+    center: _mapDefs.overview.center,
+    zoom:   _mapDefs.overview.zoom,
+    mapTypeControl: false,
+    streetViewControl: true,
+    fullscreenControl: true,
+    styles: [
+      {featureType:"poi.business",    stylers:[{visibility:"off"}]},
+      {featureType:"water",           elementType:"geometry", stylers:[{color:"#b8d4ec"}]},
+      {featureType:"landscape",       elementType:"geometry", stylers:[{color:"#f2efe8"}]},
+      {featureType:"road",            elementType:"geometry", stylers:[{color:"#ffffff"}]},
+      {featureType:"road.arterial",   elementType:"geometry", stylers:[{color:"#f5f0e8"}]}
+    ]
+  });
+  _renderMap("overview");
+}
+
+function _makeIcon(type) {
+  var col = (_colors[type] || _colors.sight).bg;
+  var svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"36\" viewBox=\"0 0 28 36\">"
+          + "<path d=\"M14 0C6.27 0 0 6.27 0 14c0 9.33 14 22 14 22S28 23.33 28 14C28 6.27 21.73 0 14 0z\" fill=\"" + col + "\"/>"
+          + "<circle cx=\"14\" cy=\"14\" r=\"7\" fill=\"rgba(255,255,255,0.3)\"/>"
+          + "</svg>";
+  return {
+    url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg),
+    scaledSize: new google.maps.Size(28, 36),
+    anchor: new google.maps.Point(14, 36)
+  };
+}
+
+function _renderMap(key) {
+  var data = _mapDefs[key];
+  if (!data || !_gMap) return;
+  var i;
+  for (i = 0; i < _gMarkers.length; i++) { _gMarkers[i].setMap(null); }
+  _gMarkers = [];
+  if (_gInfoWin) { _gInfoWin.close(); _gInfoWin = null; }
+  _gMap.setCenter(data.center);
+  _gMap.setZoom(data.zoom);
+  for (i = 0; i < data.markers.length; i++) {
+    (function(m, delay) {
+      setTimeout(function() {
+        var marker = new google.maps.Marker({
+          position: {lat: m.lat, lng: m.lng},
+          map: _gMap,
+          title: m.title,
+          icon: _makeIcon(m.type),
+          animation: google.maps.Animation.DROP
+        });
+        var iw = new google.maps.InfoWindow({
+          content: "<div style=\"font-family:sans-serif;max-width:240px;padding:2px 0;\">"
+                 + "<div style=\"font-weight:700;font-size:13px;margin-bottom:5px;color:#1C1A17;\">" + m.title + "</div>"
+                 + "<div style=\"font-size:12px;color:#4A4640;line-height:1.6;\">" + m.info + "</div>"
+                 + "</div>",
+          maxWidth: 260
+        });
+        marker.addListener("click", function() {
+          if (_gInfoWin) _gInfoWin.close();
+          iw.open(_gMap, marker);
+          _gInfoWin = iw;
+        });
+        _gMarkers.push(marker);
+      }, delay);
+    })(data.markers[i], i * 60);
+  }
+  var types = [], t;
+  for (i = 0; i < data.markers.length; i++) {
+    t = data.markers[i].type;
+    if (types.indexOf(t) === -1) types.push(t);
+  }
+  var legendEl = document.getElementById("legend-items");
+  if (legendEl) {
+    var html = "";
+    for (i = 0; i < types.length; i++) {
+      var c = _colors[types[i]] || _colors.sight;
+      html += "<div class=\"map-legend-item\">"
+            + "<span style=\"display:inline-block;width:11px;height:11px;border-radius:50%;background:" + c.bg + ";margin-right:6px;flex-shrink:0;\"></span>"
+            + "<span>" + c.label + "</span></div>";
+    }
+    legendEl.innerHTML = html;
+  }
+}
+
+
+
+(function() {
+  var s = document.createElement("script");
+  s.src = "https://maps.googleapis.com/maps/api/js?key=AIzaSyDobqTHKVfOZyEVSAzv4Q8Kt_m77hQ24HU&callback=_initMap";
+  s.async = true;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
+
+// ── TAB + MAP BUTTON SWITCHING via event delegation ─────────────
+// Using addEventListener on parent + data attributes = most reliable on iOS Safari
+document.addEventListener("DOMContentLoaded", function() {
+
+  // Tab nav
+  var nav = document.querySelector("nav");
+  if (nav) {
+    nav.addEventListener("click", function(e) {
+      var btn = e.target;
+      // walk up in case tap landed on a text node
+      while (btn && btn !== nav) {
+        if (btn.getAttribute("data-tab")) break;
+        btn = btn.parentElement;
+      }
+      if (!btn || !btn.getAttribute("data-tab")) return;
+      var id = btn.getAttribute("data-tab");
+      var sections = document.querySelectorAll(".section");
+      var tabs = document.querySelectorAll(".tab");
+      var i;
+      for (i = 0; i < sections.length; i++) { sections[i].classList.remove("active"); }
+      for (i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+      var target = document.getElementById(id);
+      if (target) target.classList.add("active");
+      btn.classList.add("active");
+      window.scrollTo(0, 0);
+    }, false);
+  }
+
+  // Map selector buttons
+  var mapSelector = document.querySelector(".map-selector");
+  if (mapSelector) {
+    mapSelector.addEventListener("click", function(e) {
+      var btn = e.target;
+      while (btn && btn !== mapSelector) {
+        if (btn.getAttribute("data-map")) break;
+        btn = btn.parentElement;
+      }
+      if (!btn || !btn.getAttribute("data-map")) return;
+      var key = btn.getAttribute("data-map");
+      var btns = document.querySelectorAll(".map-btn");
+      var i;
+      for (i = 0; i < btns.length; i++) { btns[i].classList.remove("active"); }
+      btn.classList.add("active");
+      _renderMap(key);
+    }, false);
+  }
+
+  // Ensure schedule visible on load
+  var schedule = document.getElementById("schedule");
+  if (schedule && !schedule.classList.contains("active")) {
+    schedule.classList.add("active");
+  }
+});
+</script>
+
+</main>
+
+<footer style="background:var(--ink);color:rgba(247,244,238,0.4);text-align:center;padding:1.5rem;font-size:11px;letter-spacing:0.08em;">
+  Arthur &amp; Nancy Morris &nbsp;·&nbsp; Italy 2026 &nbsp;·&nbsp; Bon Voyage!
+</footer>
+
+
+</body>
+</html>
