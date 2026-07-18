@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Trips 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#20242b; --muted:#6b7280; --line:#e6e4de; --bg:#f6f4ef; --card:#ffffff;
+  --accent:#20242b; --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30px;margin:4px 0 2px;letter-spacing:-.01em}
+.dates{color:var(--muted);font-size:14px}
+
+/* trip selector */
+.trips{display:flex;gap:8px;margin:16px 0 4px}
+.trip-btn{
+  flex:1;cursor:pointer;border:1px solid var(--line);background:var(--card);
+  border-radius:14px;padding:12px 14px;text-align:left;transition:.15s;box-shadow:var(--shadow)}
+.trip-btn .t-name{font-family:'Fraunces',serif;font-size:16px;font-weight:600}
+.trip-btn .t-dates{font-size:12px;color:var(--muted)}
+.trip-btn[aria-selected="true"]{border-color:var(--accent);border-width:1.5px}
+.trip-btn .swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:4px;
+  padding:12px 0 10px;margin-top:6px;border-bottom:1px solid var(--line)}
+.tab{cursor:pointer;border:none;background:transparent;font:inherit;font-weight:600;
+  color:var(--muted);padding:8px 14px;border-radius:999px;font-size:14px}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff}
+
+section{display:none;padding:18px 0 40px}
+section.active{display:block}
+
+/* schedule */
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);margin:12px 0;overflow:hidden;border-left:4px solid var(--r)}
+.day-head{display:flex;align-items:baseline;justify-content:space-between;
+  padding:12px 16px 8px;gap:10px}
+.day-date{font-family:'Fraunces',serif;font-weight:600;font-size:16px}
+.day-region{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--r)}
+.item{display:flex;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:1px solid var(--line)}
+.item .ic{flex:none;width:26px;text-align:center;font-size:15px;line-height:1.6}
+.item .body{flex:1;min-width:0}
+.item .tt{font-weight:600;font-size:14px}
+.item .time{color:var(--r);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.item .dl{color:var(--muted);font-size:13px;margin-top:2px}
+.item .tip{margin-top:6px;font-size:12.5px;line-height:1.45;background:#fbf7ee;
+  border:1px solid #efe7d4;border-left:3px solid var(--r);border-radius:8px;
+  padding:7px 10px;color:#4a4133}
+.pills{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:11px;background:#f1efe9;border:1px solid var(--line);border-radius:999px;
+  padding:3px 9px;color:#3d4149;font-variant-numeric:tabular-nums}
+.pill b{color:var(--muted);font-weight:600;margin-right:4px;text-transform:uppercase;letter-spacing:.04em;font-size:10px}
+
+/* refs */
+.refgroup{margin:16px 0}
+.refgroup h3{font-family:'Fraunces',serif;font-size:15px;margin:0 0 8px;
+  padding-left:10px;border-left:3px solid var(--r)}
+.refrow{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;margin:6px 0;box-shadow:var(--shadow)}
+.refrow .rn{font-weight:600;font-size:14px}
+.refrow .rs{font-size:12px;color:var(--muted)}
+.refval{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;background:#f1efe9;
+  border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.refval:active{background:#e3e0d8}
+
+/* maps */
+.mapviews{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mv{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:6px 13px;font:inherit;font-size:13px;font-weight:600;color:var(--muted)}
+.mv[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#map{width:100%;height:60vh;min-height:360px;border-radius:16px;border:1px solid var(--line);
+  box-shadow:var(--shadow);background:#eae7df}
+.mapnote{font-size:12px;color:var(--muted);margin-top:10px}
+.keyerr{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:22px;
+  text-align:center;color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.gmap-info b{font-family:'Fraunces',serif}
+.gmap-info{font-family:'Inter',sans-serif;font-size:13px;max-width:220px}
+.gmap-info .gi-sub{color:#555;margin-top:2px}
+@media (max-width:560px){h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Travel guide</div>
+    <h1 id="pageTitle">Our Trips 2026</h1>
+    <div class="dates" id="pageDates"></div>
+    <div class="trips" id="tripSel"></div>
+  </header>
+
+  <div class="tabs" id="tabBar">
+    <button class="tab" data-tab="schedule" aria-selected="true">Schedule</button>
+    <button class="tab" data-tab="refs" aria-selected="false">Booking Refs</button>
+    <button class="tab" data-tab="maps" aria-selected="false">Maps</button>
+  </div>
+
+  <section id="schedule" class="active"></section>
+  <section id="refs"></section>
+  <section id="maps">
+    <div class="mapviews" id="mapViews"></div>
+    <div id="mapHost"><div id="map"></div></div>
+    <div class="legend" id="legend"></div>
+    <div class="mapnote">Tap a pin for details. Pins are placed from the booking addresses &mdash; nudge any that look off.</div>
+  </section>
+</div>
+
+<script>
+var API_KEY = "AIzaSyDobqTHKVfOZyEVSAzv4Q8Kt_m77hQ24HU";
+var DATA = {"regions": {"vegas": {"label": "Las Vegas", "color": "#C0892C"}, "zion": {"label": "Zion & Bryce", "color": "#B4432E"}, "yosemite": {"label": "Yosemite", "color": "#2E6B4F"}, "sequoia": {"label": "Sequoia & Kings Canyon", "color": "#7A4B2A"}, "venice": {"label": "Venice", "color": "#0E7C7B"}, "florence": {"label": "Florence", "color": "#C1662F"}, "rome": {"label": "Rome", "color": "#8E2C48"}, "london": {"label": "London", "color": "#2B4C7E"}, "transit": {"label": "Travel", "color": "#6B7280"}}, "icons": {"flight": "✈️", "hotel": "🛏️", "activity": "🥾", "dining": "🍽️", "show": "🎭", "drive": "🚗", "cab": "🚕", "car": "🚙", "train": "🚆", "boat": "⛴️", "note": "ℹ️", "free": "☀️"}, "trips": {"vegas": {"name": "Las Vegas & Parks", "dates": "19 Sep – 3 Oct 2026", "days": [{"date": "Sat 19 Sep", "region": "vegas", "items": [{"time": "07:00", "type": "drive", "title": "WallyPark PHL — drop off car", "detail": "Self park, uncovered. 1 Scott Way, Tinicum Township, PA. Shuttle to terminal. Prepaid $227.54.", "refs": [{"label": "Ticket", "value": "8710484"}]}, {"time": "09:22", "type": "flight", "title": "AA 2280  PHL → LAS", "detail": "Arrives Las Vegas 11:42. Boeing 737 MAX 8. Seats 9A / 9C (Main Cabin Extra). ⚠️ Updated time — see note.", "refs": [{"label": "AA conf", "value": "YBWRIA"}], "tip": "🍽️ Food for purchase only — bring snacks. Two free checked bags each."}, {"time": "pm", "type": "cab", "title": "Cab / rideshare → Luxor", "detail": "No car today — Enterprise pickup is tomorrow. LAS to Luxor is ≈ 2 mi / 10 min.", "refs": []}, {"time": "", "type": "hotel", "title": "Luxor Hotel & Casino — check in", "detail": "3900 Las Vegas Blvd S. Pyramid Premier King, 1 night. Resort fee $51.02 due at check-in. Non-smoking.", "refs": [{"label": "Conf", "value": "1ML03Y2T6T"}]}]}, {"date": "Sun 20 Sep", "region": "zion", "items": [{"time": "09:30", "type": "hotel", "title": "Luxor — check out", "detail": "Head to the airport rental centre with your bags.", "refs": []}, {"time": "", "type": "cab", "title": "Cab / rideshare Luxor → LAS Rent-A-Car Center", "detail": "≈ 2 mi / 10 min.", "refs": []}, {"time": "10:00", "type": "car", "title": "Pick up Enterprise rental car", "detail": "7135 Gillespie St (airport rental centre). Renter: Nancy. Check in online first to skip the paperwork.", "refs": [{"label": "Conf", "value": "74979141"}, {"label": "Plus", "value": "9WPK4H2"}]}, {"time": "", "type": "drive", "title": "Drive Las Vegas → Springdale, UT", "detail": "≈ 2h40 / 160 mi to Zion.", "refs": []}, {"time": "15:00", "type": "hotel", "title": "Bumbleberry Inn — check in", "detail": "97 Bumbleberry Lane, Springdale, UT. Queen room, 2 queen beds. 4 nights. Shuttle stop out front to Zion.", "refs": [{"label": "Booking", "value": "5459828012"}, {"label": "PIN", "value": "6591"}], "tip": "🍽️ Breakfast included (voucher for Oscar’s across the road)."}]}, {"date": "Mon 21 Sep", "region": "zion", "items": [{"time": "07:00", "type": "activity", "title": "Zion Narrows Tour — Zion Adventures", "detail": "Warm Water Guided Narrows, private group of 2. Meet 36 Lion Blvd, Springdale. Take the free town shuttle — no parking on site.", "refs": [{"label": "Booking", "value": "362690521"}], "tip": "🎒 Bring: 2L water each, snacks / light lunch, sunscreen & hat, and your park pass. Dress for fall — warm synthetic layers (fleece/wool), a warm jacket, and gloves. Drysuit/bibs, shoes, socks & walking stick are provided."}]}, {"date": "Tue 22 Sep", "region": "zion", "items": [{"time": "09:00", "type": "activity", "title": "Bryce Canyon — Steller’s Jay Tour", "detail": "9:00 am – 2:00 pm. Meet 1945 UT-12, Bryce Canyon City (same lot as Bryce Wildlife museum). Drive from Springdale ≈ 1h20.", "refs": [{"label": "Booking", "value": "363186551"}], "tip": "🎒 Elevation 7,500–9,200 ft — dress in layers with a jacket (freezing mornings, warm afternoons), closed-toe hiking shoes (no sandals), sunscreen. Stay hydrated. 🍽️ Water, snacks & lunch provided."}]}, {"date": "Wed 23 Sep", "region": "zion", "items": [{"time": "", "type": "free", "title": "Free day — Zion", "detail": "Nothing booked. Scenic drive, Emerald Pools, or Canyon Overlook.", "refs": []}]}, {"date": "Thu 24 Sep", "region": "yosemite", "items": [{"time": "11:00", "type": "hotel", "title": "Bumbleberry Inn — check out", "detail": "Free cancellation window has passed; full stay charged.", "refs": []}, {"time": "", "type": "drive", "title": "Drive Springdale → Yosemite Valley", "detail": "⚠️ Long leg: ≈ 8h30 / 450+ mi. Leave early to make the 4pm check-in.", "refs": []}, {"time": "16:00", "type": "hotel", "title": "Yosemite Valley Lodge — check in", "detail": "9006 Yosemite Lodge Dr. Traditional room, 2 beds. 3 nights. Limited Wi-Fi — download maps first.", "refs": [{"label": "Conf", "value": "16M628"}, {"label": "Itin", "value": "10005A4ET"}]}]}, {"date": "Fri 25 Sep", "region": "yosemite", "items": [{"time": "21:00", "type": "activity", "title": "Moonlight Tram tour", "detail": "9:00 pm. 2 adults.", "refs": [{"label": "Conf", "value": "10Y356_RS"}, {"label": "Itin", "value": "10005L463"}], "tip": "🧥 Open-air tram after dark — the valley gets cold, so wrap up warm."}]}, {"date": "Sat 26 Sep", "region": "yosemite", "items": [{"time": "08:00", "type": "activity", "title": "Yosemite Grand Tour", "detail": "8:00 am – 4:00 pm. Collect tickets from the Valley Lodge Tour & Activity Desk 30 min before.", "refs": [{"label": "Conf", "value": "10X890_RS"}, {"label": "Res", "value": "10X890"}], "tip": "🍽️ Lunch is included — submit your meal preferences on the form before you arrive."}]}, {"date": "Sun 27 Sep", "region": "sequoia", "items": [{"time": "11:00", "type": "hotel", "title": "Yosemite Valley Lodge — check out", "detail": "", "refs": []}, {"time": "", "type": "drive", "title": "Drive Yosemite → Wuksachi Lodge", "detail": "≈ 5h (no direct route through the parks; go around via CA-99).", "refs": []}, {"time": "16:00", "type": "hotel", "title": "Wuksachi Lodge — check in", "detail": "64740 Wuksachi Way, Sequoia NP. Deluxe room, king. 3 nights. Alpine region — internet very limited, no streaming.", "refs": [{"label": "Res", "value": "404SF343184"}]}, {"time": "18:45", "type": "dining", "title": "Dinner — The Peaks at Wuksachi Lodge", "detail": "Table for 2. 10-min grace period.", "refs": [{"label": "OpenTable", "value": "79952"}]}]}, {"date": "Mon 28 Sep", "region": "sequoia", "items": [{"time": "09:30", "type": "activity", "title": "Sequoia Splendor — small group tour", "detail": "9:30 am – 2:00 pm from Wuksachi Lodge.", "refs": [{"label": "Booking", "value": "1567606177448322"}], "tip": "🍽️ Bottled water & snacks provided; your 2 ham & cheese box lunches are included. Guide gratuity is customary and not included."}]}, {"date": "Tue 29 Sep", "region": "sequoia", "items": [{"time": "", "type": "free", "title": "Free day — Sequoia & Kings Canyon", "detail": "General Sherman, Moro Rock, or the Kings Canyon scenic byway.", "refs": []}]}, {"date": "Wed 30 Sep", "region": "sequoia", "items": [{"time": "11:00", "type": "hotel", "title": "Wuksachi Lodge — check out", "detail": "", "refs": []}, {"time": "", "type": "drive", "title": "Drive Sequoia → Las Vegas", "detail": "≈ 5h30 / 330 mi. Head straight to the airport to drop the car.", "refs": []}, {"time": "by 22:00", "type": "car", "title": "Return Enterprise rental car at LAS", "detail": "7135 Gillespie St. Return due by 10:00 PM.", "refs": [{"label": "Conf", "value": "74979141"}]}, {"time": "", "type": "cab", "title": "Cab / rideshare LAS → Caesars Palace", "detail": "≈ 4 mi / 15 min up the Strip.", "refs": []}, {"time": "eve", "type": "hotel", "title": "Caesars Palace — check in", "detail": "3570 Las Vegas Blvd S. Palace Pool View Room, 1 king, non-smoking. 3 nights. Check-in from 4pm; same hotel as your Amalfi dinner & next to Absinthe.", "refs": [{"label": "Conf", "value": "RGDHV"}]}]}, {"date": "Thu 1 Oct", "region": "vegas", "items": [{"time": "18:30", "type": "dining", "title": "Dinner — Amalfi, Caesars Palace", "detail": "Table for 2. 3570 Las Vegas Blvd S. 15-min grace period; table held 90 min.", "refs": [{"label": "OpenTable", "value": "999983422"}]}, {"time": "21:00", "type": "show", "title": "Absinthe — The Spiegeltent, Caesars Palace", "detail": "9:00 pm. Sec SEC1, Row K, Seats 40–41. 18+. Print at home from a computer.", "refs": [{"label": "Order", "value": "6-53351/NV3"}]}]}, {"date": "Fri 2 Oct", "region": "vegas", "items": [{"time": "", "type": "free", "title": "Free day — Las Vegas", "detail": "Nothing booked.", "refs": []}]}, {"date": "Sat 3 Oct", "region": "vegas", "items": [{"time": "early", "type": "hotel", "title": "Caesars Palace — check out", "detail": "Check-out is 11:00, but you&#39;ll leave early for the 08:45 flight.", "refs": [{"label": "Conf", "value": "RGDHV"}]}, {"time": "~06:45", "type": "cab", "title": "Cab / rideshare Caesars → LAS airport", "detail": "≈ 4 mi / 15 min. No car now — it went back on the 30th.", "refs": []}, {"time": "08:45", "type": "flight", "title": "AA 779  LAS → PHL", "detail": "Arrives Philadelphia 16:44. Airbus A321neo. Seats 9A / 9C (Main Cabin Extra). ⚠️ Updated time — see note.", "refs": [{"label": "AA conf", "value": "YBWRIA"}], "tip": "🍽️ Food for purchase on board — grab breakfast first. Two free checked bags each."}, {"time": "23:00", "type": "drive", "title": "WallyPark PHL — collect car", "detail": "Scan QR at the kiosk. 1 Scott Way, Tinicum Township.", "refs": [{"label": "Ticket", "value": "8710484"}]}]}], "refs": [{"group": "Flights, car & parking", "region": "vegas", "rows": [{"name": "American Airlines (round trip)", "sub": "AA 2280 out / AA 779 back", "value": "YBWRIA"}, {"name": "Enterprise Rent-A-Car", "sub": "LAS 20 Sep 10am – 30 Sep 10pm · Plus 9WPK4H2", "value": "74979141"}, {"name": "WallyPark PHL", "sub": "Self park, 19 Sep – 3 Oct", "value": "8710484"}]}, {"group": "Zion & Bryce", "region": "zion", "rows": [{"name": "Bumbleberry Inn", "sub": "20–24 Sep · PIN 6591", "value": "5459828012"}, {"name": "Zion Narrows Tour", "sub": "Zion Adventures, 21 Sep", "value": "362690521"}, {"name": "Bryce Steller’s Jay Tour", "sub": "22 Sep", "value": "363186551"}, {"name": "Zion Adventures store credit", "sub": "$486.23 · exp 03 Oct 2027 · Txn 736999", "value": "applied"}]}, {"group": "Yosemite", "region": "yosemite", "rows": [{"name": "Yosemite Valley Lodge", "sub": "24–27 Sep · itin 10005A4ET", "value": "16M628"}, {"name": "Moonlight Tram", "sub": "25 Sep · itin 10005L463", "value": "10Y356_RS"}, {"name": "Yosemite Grand Tour", "sub": "26 Sep · res 10X890", "value": "10X890_RS"}]}, {"group": "Sequoia & Kings Canyon", "region": "sequoia", "rows": [{"name": "Wuksachi Lodge", "sub": "27–30 Sep", "value": "404SF343184"}, {"name": "The Peaks (dinner)", "sub": "27 Sep 6:45pm", "value": "79952"}, {"name": "Sequoia Splendor tour", "sub": "28 Sep", "value": "1567606177448322"}]}, {"group": "Las Vegas", "region": "vegas", "rows": [{"name": "Luxor Hotel & Casino", "sub": "19–20 Sep · Pyramid Premier King", "value": "1ML03Y2T6T"}, {"name": "Caesars Palace (hotel)", "sub": "30 Sep – 3 Oct · Palace Pool View, King", "value": "RGDHV"}, {"name": "Amalfi, Caesars Palace (dinner)", "sub": "1 Oct 6:30pm", "value": "999983422"}, {"name": "Absinthe", "sub": "1 Oct 9pm · Sec1 Row K 40–41", "value": "6-53351/NV3"}]}], "maps": {"overview": {"label": "Overview", "markers": [{"name": "Philadelphia (PHL)", "lat": 39.8721, "lng": -75.2407, "region": "vegas", "info": "Trip start & end · WallyPark"}, {"name": "Las Vegas", "lat": 36.1147, "lng": -115.1728, "region": "vegas", "info": "Luxor 19 Sep · Caesars 30 Sep–3 Oct"}, {"name": "Zion / Springdale", "lat": 37.1878, "lng": -112.999, "region": "zion", "info": "20–24 Sep"}, {"name": "Bryce Canyon", "lat": 37.593, "lng": -112.1871, "region": "zion", "info": "Day trip 22 Sep"}, {"name": "Yosemite Valley", "lat": 37.7435, "lng": -119.5983, "region": "yosemite", "info": "24–27 Sep"}, {"name": "Sequoia / Wuksachi", "lat": 36.6096, "lng": -118.7521, "region": "sequoia", "info": "27–30 Sep"}]}, "vegas": {"label": "Las Vegas", "markers": [{"name": "Luxor Hotel & Casino", "lat": 36.0955, "lng": -115.1762, "region": "vegas", "info": "Night of 19 Sep · conf 1ML03Y2T6T · Pyramid Premier King"}, {"name": "Caesars Palace", "lat": 36.1173, "lng": -115.1761, "region": "vegas", "info": "Hotel 30 Sep–3 Oct (conf RGDHV) · Amalfi dinner 1 Oct 6:30pm"}, {"name": "The Spiegeltent (Absinthe)", "lat": 36.1153, "lng": -115.174, "region": "vegas", "info": "1 Oct 9pm · Sec1 Row K 40–41 · 18+"}, {"name": "Harry Reid Airport (LAS)", "lat": 36.0831, "lng": -115.1482, "region": "vegas", "info": "Fly in 19 Sep · car pickup 20 Sep & return 30 Sep · fly out 3 Oct"}]}, "zion": {"label": "Zion & Bryce", "markers": [{"name": "Bumbleberry Inn", "lat": 37.1878, "lng": -112.999, "region": "zion", "info": "20–24 Sep · booking 5459828012 · PIN 6591"}, {"name": "Zion Canyon Visitor Center", "lat": 37.2001, "lng": -112.987, "region": "zion", "info": "Shuttle hub · parking fills early"}, {"name": "Zion Adventures", "lat": 37.1942, "lng": -112.994, "region": "zion", "info": "Narrows tour meet · 21 Sep 7am · 36 Lion Blvd"}, {"name": "Bryce Canyon Scenic Tours", "lat": 37.7002, "lng": -112.1952, "region": "zion", "info": "Steller’s Jay meet · 22 Sep 9am · 1945 UT-12"}, {"name": "Bryce Canyon National Park", "lat": 37.593, "lng": -112.1871, "region": "zion", "info": "Hoodoos · rim viewpoints"}]}, "yosemite": {"label": "Yosemite", "markers": [{"name": "Yosemite Valley Lodge", "lat": 37.7435, "lng": -119.5983, "region": "yosemite", "info": "24–27 Sep · conf 16M628 · tour desk here"}, {"name": "Valley Welcome Center", "lat": 37.7486, "lng": -119.5874, "region": "yosemite", "info": "Maps & shuttle info"}, {"name": "Tunnel View", "lat": 37.7158, "lng": -119.6775, "region": "yosemite", "info": "El Capitan, Half Dome & Bridalveil in one frame"}]}, "sequoia": {"label": "Sequoia", "markers": [{"name": "Wuksachi Lodge", "lat": 36.6096, "lng": -118.7521, "region": "sequoia", "info": "27–30 Sep · res 404SF343184 · Peaks dinner 27th"}, {"name": "Sequoia Sightseeing Tours", "lat": 36.4484, "lng": -118.9001, "region": "sequoia", "info": "Operator base, Three Rivers"}, {"name": "General Sherman Tree", "lat": 36.5817, "lng": -118.7514, "region": "sequoia", "info": "Largest tree on earth by volume"}]}}, "center": {"lat": 37.5, "lng": -116.5, "zoom": 5}}, "italy": {"name": "Italy 2026", "dates": "4 – 18 May 2026", "days": [{"date": "Mon 4 May", "region": "venice", "items": [{"time": "08:55", "type": "flight", "title": "BA 0600  London Heathrow → Venice", "detail": "Arrives Marco Polo 12:05. Club Europe. T5.", "refs": [{"label": "BA conf", "value": "XHIH4T"}]}, {"time": "pm", "type": "boat", "title": "Alilaguna Orange Line → Rialto", "detail": "Via Madonna dell’Orto, Guglie, San Stae. (Blue Line does not serve Rialto.)", "refs": [{"label": "Order", "value": "ECO171362"}]}, {"time": "", "type": "hotel", "title": "Hotel Corte del Doge — check in", "detail": "Rialto, Venice. 3 nights. 3-day water bus pass on file.", "refs": [{"label": "Booking", "value": "6186330583"}]}]}, {"date": "Tue 5 May", "region": "venice", "items": [{"time": "", "type": "free", "title": "Free day — Venice", "detail": "", "refs": []}]}, {"date": "Wed 6 May", "region": "venice", "items": [{"time": "", "type": "activity", "title": "Murano, Burano & glass tour", "detail": "Meet at San Zaccaria vaporetto stop, Riva degli Schiavoni — by the statue of the man on a horse. Arrive 15 min early.", "refs": [{"label": "Voucher", "value": "GYG48Y57MBB8"}]}]}, {"date": "Thu 7 May", "region": "florence", "items": [{"time": "12:26", "type": "train", "title": "Train Venice → Florence", "detail": "Arrives Firenze S.M. Novella 14:39.", "refs": [{"label": "Trenitalia", "value": "FZN385"}]}, {"time": "", "type": "hotel", "title": "B&B Kingsman — check in", "detail": "Via della Scala 48, Santa Maria Novella. 4 nights.", "refs": [{"label": "Booking", "value": "6505011809"}]}]}, {"date": "Fri 8 May", "region": "florence", "items": [{"time": "09:15", "type": "activity", "title": "Florence walking tour", "detail": "Meet Piazza San Giovanni by the column of San Zanobi (by the Baptistery) 9:15. Starts 9:45, 5 hrs incl lunch.", "refs": [{"label": "Ref", "value": "8A41HG3E"}]}]}, {"date": "Sat 9 May", "region": "florence", "items": [{"time": "08:45", "type": "activity", "title": "Cooking class — Towns of Italy", "detail": "Via Panicale 43r (near Central Market). Market tour + lasagna & tiramisu. Ends 2pm.", "refs": [{"label": "Ref", "value": "1386670833"}, {"label": "Op", "value": "V6EKPP0T"}]}]}, {"date": "Sun 10 May", "region": "florence", "items": [{"time": "08:00", "type": "activity", "title": "Tuscany day tour — Chianti, Siena & San Gimignano", "detail": "Meet at the Carousel, Piazza della Repubblica 8:00. Incl lunch. Back ≈ 5pm.", "refs": [{"label": "Ref", "value": "KPV2HCNQ"}]}]}, {"date": "Mon 11 May", "region": "rome", "items": [{"time": "10:48", "type": "train", "title": "Train Florence → Rome", "detail": "Arrives Roma Termini 12:25.", "refs": [{"label": "Trenitalia", "value": "FZN385"}]}, {"time": "", "type": "hotel", "title": "Residenza Maritti — check in", "detail": "Via Tor de’ Conti 17, Rione Monti. 3 nights.", "refs": [{"label": "Booking", "value": "5019116888"}]}, {"time": "17:30", "type": "activity", "title": "Rome cooking class", "detail": "Via della Polveriera 9. Dinner included.", "refs": [{"label": "Ref", "value": "H4WNTW0K"}, {"label": "Op", "value": "6RAKDPEK"}]}]}, {"date": "Tue 12 May", "region": "rome", "items": [{"time": "", "type": "free", "title": "Free day — Rome", "detail": "Circus Maximus & Trevi Fountain.", "refs": []}]}, {"date": "Wed 13 May", "region": "rome", "items": [{"time": "13:00", "type": "activity", "title": "Italian Open tennis", "detail": "Foro Italico sports complex. 1pm – ≈ 6pm.", "refs": []}]}, {"date": "Thu 14 May", "region": "london", "items": [{"time": "11:10", "type": "flight", "title": "BA 0547  Rome → London Heathrow", "detail": "FCO T3, arrives LHR T5 13:00.", "refs": [{"label": "BA conf", "value": "XHIH4T"}]}, {"time": "", "type": "hotel", "title": "Staying with Mum — East Molesey", "detail": "86 Kings Chase. 14–18 May.", "refs": []}]}, {"date": "Fri 15 May", "region": "london", "items": [{"time": "19:15", "type": "dining", "title": "Meet Dave & Donna — The Albany, Thames Ditton", "detail": "House viewings for Katie during the day.", "refs": []}]}, {"date": "Sat 16 May", "region": "london", "items": [{"time": "", "type": "free", "title": "London — viewings & food shop", "detail": "", "refs": []}]}, {"date": "Sun 17 May", "region": "london", "items": [{"time": "15:30", "type": "dining", "title": "Mum’s BBQ", "detail": "Arsenal v Burnley 3pm.", "refs": []}]}, {"date": "Mon 18 May", "region": "london", "items": [{"time": "", "type": "flight", "title": "Arthur returns — Heathrow → PHL", "detail": "At LHR by 9:30am.", "refs": []}]}], "refs": [{"group": "Flights & trains", "region": "venice", "rows": [{"name": "British Airways", "sub": "BA0600 out / BA0547 back", "value": "XHIH4T"}, {"name": "Trenitalia", "sub": "Venice→Florence→Rome", "value": "FZN385"}]}, {"group": "Venice", "region": "venice", "rows": [{"name": "Hotel Corte del Doge", "sub": "4–7 May, Rialto", "value": "6186330583"}, {"name": "Murano & Burano tour", "sub": "6 May", "value": "GYG48Y57MBB8"}, {"name": "Alilaguna Orange Line", "sub": "Airport → Rialto", "value": "ECO171362"}]}, {"group": "Florence", "region": "florence", "rows": [{"name": "B&B Kingsman", "sub": "7–11 May", "value": "6505011809"}, {"name": "Walking tour", "sub": "8 May", "value": "8A41HG3E"}, {"name": "Cooking class", "sub": "9 May · op V6EKPP0T", "value": "1386670833"}, {"name": "Tuscany day tour", "sub": "10 May", "value": "KPV2HCNQ"}]}, {"group": "Rome", "region": "rome", "rows": [{"name": "Residenza Maritti", "sub": "11–14 May, Monti", "value": "5019116888"}, {"name": "Cooking class", "sub": "11 May · op 6RAKDPEK", "value": "H4WNTW0K"}]}], "maps": {"overview": {"label": "Overview", "markers": [{"name": "Venice", "lat": 45.4408, "lng": 12.3155, "region": "venice", "info": "4–7 May"}, {"name": "Florence", "lat": 43.7696, "lng": 11.2558, "region": "florence", "info": "7–11 May"}, {"name": "Rome", "lat": 41.9028, "lng": 12.4964, "region": "rome", "info": "11–14 May"}, {"name": "London", "lat": 51.4009, "lng": -0.3436, "region": "london", "info": "14–18 May · East Molesey"}]}, "venice": {"label": "Venice", "markers": [{"name": "Marco Polo Airport", "lat": 45.5053, "lng": 12.3519, "region": "venice", "info": "Arrive 4 May 12:05"}, {"name": "Hotel Corte del Doge", "lat": 45.4375, "lng": 12.3358, "region": "venice", "info": "Rialto · booking 6186330583"}, {"name": "San Zaccaria (tour meet)", "lat": 45.4336, "lng": 12.3436, "region": "venice", "info": "Murano/Burano tour · 6 May · by the horse statue"}, {"name": "Santa Lucia station", "lat": 45.4413, "lng": 12.321, "region": "venice", "info": "Train to Florence 7 May 12:26"}]}, "florence": {"label": "Florence", "markers": [{"name": "Firenze S.M. Novella", "lat": 43.7764, "lng": 11.248, "region": "florence", "info": "Trains in/out"}, {"name": "B&B Kingsman", "lat": 43.7746, "lng": 11.247, "region": "florence", "info": "Via della Scala 48 · booking 6505011809"}, {"name": "Piazza San Giovanni", "lat": 43.7731, "lng": 11.2555, "region": "florence", "info": "Walking tour meet · 8 May 9:15"}, {"name": "Towns of Italy cooking school", "lat": 43.7766, "lng": 11.253, "region": "florence", "info": "Via Panicale 43r · 9 May 8:45"}, {"name": "Piazza della Repubblica", "lat": 43.7714, "lng": 11.2543, "region": "florence", "info": "Tuscany tour meet (Carousel) · 10 May 8:00"}]}, "rome": {"label": "Rome", "markers": [{"name": "Roma Termini", "lat": 41.901, "lng": 12.5015, "region": "rome", "info": "Train in 11 May 12:25"}, {"name": "Residenza Maritti", "lat": 41.8942, "lng": 12.488, "region": "rome", "info": "Via Tor de’ Conti 17 · booking 5019116888"}, {"name": "Rome cooking class", "lat": 41.8935, "lng": 12.4948, "region": "rome", "info": "Via della Polveriera 9 · 11 May 17:30"}, {"name": "Trevi Fountain", "lat": 41.9009, "lng": 12.4833, "region": "rome", "info": "Free day 12 May"}, {"name": "Circus Maximus", "lat": 41.8859, "lng": 12.4853, "region": "rome", "info": "Free day 12 May"}, {"name": "Foro Italico", "lat": 41.9328, "lng": 12.4547, "region": "rome", "info": "Italian Open tennis · 13 May 1pm"}, {"name": "Fiumicino (FCO)", "lat": 41.8003, "lng": 12.2389, "region": "rome", "info": "Fly to London 14 May 11:10"}]}}, "center": {"lat": 43.5, "lng": 11.5, "zoom": 5}}}};
+
+var state = { trip:"vegas", tab:"schedule", view:"overview" };
+var mapsLoaded = false, mapsLoading = false, gmap = null, gmarkers = [], ginfo = null;
+
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
+function region(k){ return DATA.regions[k] || DATA.regions.transit; }
+
+/* ---------- SCHEDULE ---------- */
+function renderSchedule(){
+  var host = document.getElementById("schedule");
+  host.innerHTML = "";
+  var days = DATA.trips[state.trip].days;
+  for(var i=0;i<days.length;i++){
+    var d = days[i], r = region(d.region);
+    var card = el("div","day"); card.style.setProperty("--r", r.color);
+    var head = el("div","day-head");
+    head.appendChild(el("div","day-date", d.date));
+    head.appendChild(el("div","day-region", r.label));
+    card.appendChild(head);
+    for(var j=0;j<d.items.length;j++){
+      var it = d.items[j];
+      var row = el("div","item"); row.style.setProperty("--r", r.color);
+      row.appendChild(el("div","ic", DATA.icons[it.type] || DATA.icons.note));
+      var body = el("div","body");
+      var tt = el("div","tt");
+      if(it.time){ var tm = el("span","time", it.time + "  "); tt.appendChild(tm); }
+      tt.appendChild(document.createTextNode(it.title));
+      body.appendChild(tt);
+      if(it.detail){ body.appendChild(el("div","dl", it.detail)); }
+      if(it.tip){ body.appendChild(el("div","tip", it.tip)); }
+      if(it.refs && it.refs.length){
+        var pills = el("div","pills");
+        for(var k=0;k<it.refs.length;k++){
+          var p = el("span","pill");
+          p.appendChild(el("b",null,it.refs[k].label));
+          p.appendChild(document.createTextNode(it.refs[k].value));
+          pills.appendChild(p);
+        }
+        body.appendChild(pills);
+      }
+      row.appendChild(body);
+      card.appendChild(row);
+    }
+    host.appendChild(card);
+  }
+}
+
+/* ---------- REFS ---------- */
+function renderRefs(){
+  var host = document.getElementById("refs");
+  host.innerHTML = "";
+  var groups = DATA.trips[state.trip].refs;
+  for(var i=0;i<groups.length;i++){
+    var g = groups[i], r = region(g.region);
+    var wrap = el("div","refgroup");
+    var h = el("h3",null,g.group); h.style.setProperty("--r", r.color);
+    wrap.appendChild(h);
+    for(var j=0;j<g.rows.length;j++){
+      var row = g.rows[j];
+      var rr = el("div","refrow");
+      var left = el("div");
+      left.appendChild(el("div","rn", row.name));
+      if(row.sub) left.appendChild(el("div","rs", row.sub));
+      rr.appendChild(left);
+      var v = el("div","refval", row.value);
+      (function(val,node){
+        node.addEventListener("click", function(){
+          if(navigator.clipboard){ navigator.clipboard.writeText(val); }
+          var old = node.textContent; node.textContent = "copied";
+          setTimeout(function(){ node.textContent = old; }, 900);
+        });
+      })(row.value, v);
+      rr.appendChild(v);
+      wrap.appendChild(rr);
+    }
+    host.appendChild(wrap);
+  }
+}
+
+/* ---------- MAP VIEW BUTTONS + LEGEND ---------- */
+function renderMapViews(){
+  var host = document.getElementById("mapViews");
+  host.innerHTML = "";
+  var maps = DATA.trips[state.trip].maps;
+  var keys = Object.keys(maps);
+  if(keys.indexOf(state.view) === -1){ state.view = keys[0]; }
+  for(var i=0;i<keys.length;i++){
+    var b = el("button","mv", maps[keys[i]].label);
+    b.setAttribute("data-map", keys[i]);
+    b.setAttribute("aria-selected", keys[i]===state.view ? "true":"false");
+    host.appendChild(b);
+  }
+  renderLegend();
+}
+function renderLegend(){
+  var host = document.getElementById("legend"); host.innerHTML = "";
+  var seen = {}, mk = DATA.trips[state.trip].maps[state.view].markers;
+  for(var i=0;i<mk.length;i++){
+    var rk = mk[i].region; if(seen[rk]) continue; seen[rk]=1;
+    var r = region(rk);
+    var s = el("span"); var dot = el("i"); dot.style.background = r.color;
+    s.appendChild(dot); s.appendChild(document.createTextNode(r.label));
+    host.appendChild(s);
+  }
+}
+
+/* ---------- GOOGLE MAPS ---------- */
+window._initMap = function(){
+  mapsLoaded = true; mapsLoading = false;
+  gmap = new google.maps.Map(document.getElementById("map"), {
+    center:{lat:39,lng:-100}, zoom:4, mapTypeControl:false, streetViewControl:false,
+    fullscreenControl:false, styles:[{featureType:"poi",stylers:[{visibility:"off"}]}]
+  });
+  ginfo = new google.maps.InfoWindow();
+  drawMarkers();
+};
+function loadMaps(){
+  if(mapsLoaded){ drawMarkers(); return; }
+  if(mapsLoading) return;
+  if(!API_KEY || API_KEY.indexOf("PASTE_YOUR") === 0){
+    document.getElementById("mapHost").innerHTML =
+      '<div class="keyerr">Add your Google Maps API key near the top of the file '+
+      '(the same billing-enabled key from the Italy guide) to switch the map on.</div>';
+    return;
+  }
+  mapsLoading = true;
+  var s = document.createElement("script");
+  s.src = "https://maps.googleapis.com/maps/api/js?key=" + API_KEY + "&callback=_initMap";
+  s.async = true; s.defer = true;
+  s.onerror = function(){
+    mapsLoading = false;
+    document.getElementById("mapHost").innerHTML =
+      '<div class="keyerr">Map failed to load &mdash; check the API key and its allowed referrers.</div>';
+  };
+  document.head.appendChild(s);
+}
+function drawMarkers(){
+  if(!gmap) return;
+  for(var i=0;i<gmarkers.length;i++){ gmarkers[i].setMap(null); }
+  gmarkers = [];
+  var mk = DATA.trips[state.trip].maps[state.view].markers;
+  var bounds = new google.maps.LatLngBounds();
+  for(var j=0;j<mk.length;j++){
+    (function(item){
+      var r = region(item.region);
+      var marker = new google.maps.Marker({
+        position:{lat:item.lat,lng:item.lng}, map:gmap, title:item.name,
+        icon:{ path:google.maps.SymbolPath.CIRCLE, scale:8, fillColor:r.color,
+               fillOpacity:1, strokeColor:"#fff", strokeWeight:2 }
+      });
+      marker.addListener("click", function(){
+        var html = '<div class="gmap-info"><b>' + item.name + '</b>' +
+                   (item.info ? '<div class="gi-sub">' + item.info + '</div>' : '') + '</div>';
+        ginfo.setContent(html); ginfo.open(gmap, marker);
+      });
+      gmarkers.push(marker);
+      bounds.extend(marker.getPosition());
+    })(mk[j]);
+  }
+  if(mk.length === 1){ gmap.setCenter(bounds.getCenter()); gmap.setZoom(13); }
+  else { gmap.fitBounds(bounds, 60); }
+}
+
+/* ---------- TRIP + TAB SWITCHING (data-attr listeners, iOS-safe) ---------- */
+function renderTripSelector(){
+  var host = document.getElementById("tripSel"); host.innerHTML = "";
+  var order = ["vegas","italy"];
+  for(var i=0;i<order.length;i++){
+    var key = order[i], t = DATA.trips[key];
+    var b = el("button","trip-btn"); b.setAttribute("data-trip", key);
+    b.setAttribute("aria-selected", key===state.trip ? "true":"false");
+    var nm = el("div","t-name");
+    var sw = el("span","swatch");
+    sw.style.background = key==="vegas" ? region("zion").color : region("rome").color;
+    nm.appendChild(sw); nm.appendChild(document.createTextNode(t.name));
+    b.appendChild(nm);
+    b.appendChild(el("div","t-dates", t.dates));
+    host.appendChild(b);
+  }
+}
+function syncHeader(){
+  document.getElementById("pageDates").textContent = DATA.trips[state.trip].dates;
+}
+function selectTrip(key){
+  if(state.trip === key) return;
+  state.trip = key; state.view = "overview";
+  renderTripSelector(); syncHeader();
+  renderSchedule(); renderRefs(); renderMapViews();
+  if(state.tab === "maps"){ if(mapsLoaded) drawMarkers(); }
+}
+function selectTab(tab){
+  state.tab = tab;
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-tab")===tab ? "true":"false");
+  }
+  var secs = document.querySelectorAll("section");
+  for(var j=0;j<secs.length;j++){ secs[j].className = (secs[j].id===tab ? "active":""); }
+  if(tab === "maps"){ loadMaps(); }
+}
+function selectView(v){
+  state.view = v;
+  var btns = document.querySelectorAll(".mv");
+  for(var i=0;i<btns.length;i++){
+    btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-map")===v ? "true":"false");
+  }
+  renderLegend();
+  if(mapsLoaded) drawMarkers();
+}
+
+document.getElementById("tripSel").addEventListener("click", function(e){
+  var b = e.target.closest("[data-trip]"); if(b) selectTrip(b.getAttribute("data-trip"));
+});
+document.getElementById("tabBar").addEventListener("click", function(e){
+  var b = e.target.closest("[data-tab]"); if(b) selectTab(b.getAttribute("data-tab"));
+});
+document.getElementById("mapViews").addEventListener("click", function(e){
+  var b = e.target.closest("[data-map]"); if(b) selectView(b.getAttribute("data-map"));
+});
+
+/* ---------- INIT ---------- */
+renderTripSelector(); syncHeader();
+renderSchedule(); renderRefs(); renderMapViews();
+</script>
+</body>
+</html>
